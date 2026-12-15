@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nº 28 · Coming soon</title>
+<meta name="description" content="Nº 28. Full website coming soon.">
+<meta name="theme-color" content="#141412">
+<meta property="og:title" content="Nº 28 · Coming soon">
+<meta property="og:image" content="https://joaooliveira.com/img/d4-living-desktop-1600.webp">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #141412; color: #eeeae2; overflow: hidden; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* Phone first: full-screen slides, native horizontal swipe with snap. */
+  .track {
+    position: fixed; inset: 0; display: flex;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag {
+    position: absolute; top: calc(env(safe-area-inset-top) + 16px); right: 16px;
+    font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(20,20,18,.55); padding: 6px 10px; border-radius: 6px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+
+  .shade {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none;
+    background: linear-gradient(to top, rgba(20,20,18,.85), rgba(20,20,18,0));
+  }
+  .copy {
+    position: fixed; left: 24px; right: 24px;
+    bottom: calc(env(safe-area-inset-bottom) + 64px); pointer-events: none;
+  }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; }
+  .soon { margin-top: 12px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #c49a66; }
+
+  .mail {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+    min-height: 44px; padding: 0 20px; border-radius: 22px;
+    background: #eeeae2; color: #1c1b19; text-decoration: none; font-size: 15px;
+  }
+  .mail svg { width: 18px; height: 18px; }
+  .langs {
+    position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 10px; display: flex;
+    background: rgba(20,20,18,.55); border-radius: 6px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .langs button {
+    min-width: 40px; height: 36px; border: 0; background: none; color: rgba(238,234,226,.6);
+    font: inherit; font-size: 13px; letter-spacing: .06em; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { color: #eeeae2; text-decoration: underline; text-underline-offset: 4px; }
+
+  .dots {
+    position: fixed; left: 24px; bottom: calc(env(safe-area-inset-bottom) + 28px);
+    display: flex; gap: 0;
+  }
+  .dots button {
+    width: 28px; height: 28px; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+  }
+  .dots button::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(238,234,226,.4);
+    transition: background .2s;
+  }
+  .dots button[aria-current="true"]::after { background: #eeeae2; }
+
+  @media (min-width: 900px) {
+    .copy { left: 56px; bottom: 96px; }
+    .dots { left: 50px; bottom: 48px; }
+    h1 { font-size: 64px; }
+    .tag { top: 24px; right: 24px; }
+    .langs { top: 18px; left: 50px; }
+  }
+</style>
+</head>
+<body>
+<main class="track" id="track" aria-label="Photos of the house">
+  <!-- Same slides as the hero of the full site (src/data/home.json): only images Oli has seen; visualisations tagged. -->
+  <div class="slide">
+    <img src="img/d1-arrival-desktop-1600.webp" srcset="img/d1-arrival-desktop-800.webp 800w, img/d1-arrival-desktop-1600.webp 1600w" sizes="100vw" style="object-position:58% 50%" alt="Arriving at the house">
+    <span class="tag" data-t="tag">Visualisation</span>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/f-front-phone-800.webp 800w, img/f-front-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/t-front-1600.webp" srcset="img/t-front-800.webp 800w, img/t-front-1600.webp 1600w" sizes="100vw" alt="The front of the house">
+    </picture>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/d2-courtyard-phone-800.webp 800w, img/d2-courtyard-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/d2-courtyard-desktop-1600.webp" srcset="img/d2-courtyard-desktop-800.webp 800w, img/d2-courtyard-desktop-1600.webp 1600w" sizes="100vw" alt="The courtyard and pool">
+    </picture>
+    <span class="tag" data-t="tag">Visualisation</span>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/d4-living-phone-800.webp 800w, img/d4-living-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/d4-living-desktop-1600.webp" srcset="img/d4-living-desktop-800.webp 800w, img/d4-living-desktop-1600.webp 1600w" sizes="100vw" alt="The living room, open to the pool">
+    </picture>
+    <span class="tag" data-t="tag">Visualisation</span>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/f-staircase-phone-800.webp 800w, img/f-staircase-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/staircase-clean-1600.webp" srcset="img/staircase-clean-800.webp 800w, img/staircase-clean-1600.webp 1600w" sizes="100vw" alt="The staircase">
+    </picture>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/d5-roof-phone-800.webp 800w, img/d5-roof-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/d5-roof-desktop-1600.webp" srcset="img/d5-roof-desktop-800.webp 800w, img/d5-roof-desktop-1600.webp 1600w" sizes="100vw" alt="The roof terrace">
+    </picture>
+    <span class="tag" data-t="tag">Visualisation</span>
+  </div>
+  <div class="slide">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/d3-dusk-phone-800.webp 800w, img/d3-dusk-phone-1600.webp 1600w" sizes="100vw">
+      <img src="img/d3-dusk-desktop-1600.webp" srcset="img/d3-dusk-desktop-800.webp 800w, img/d3-dusk-desktop-1600.webp 1600w" sizes="100vw" alt="The house at dusk">
+    </picture>
+    <span class="tag" data-t="tag">Visualisation</span>
+  </div>
+</main>
+
+<div class="shade"></div>
+<div class="copy">
+  <h1 data-t="title">Nº 28</h1>
+  <p class="soon" data-t="soon">Coming soon</p>
+  <a class="mail" id="mail" href="mailto:dokus7@gmail.com?subject=N%C2%BA%2028">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span data-t="mail">Send an email</span>
+  </a>
+</div>
+<nav class="langs" id="langs" aria-label="Language"></nav>
+<nav class="dots" id="dots" aria-label="Choose a photo"></nav>
+
+<script>
+  const track = document.getElementById('track');
+  const slides = [...track.children];
+  const dots = document.getElementById('dots');
+  let current = 0, paused = false;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Photo ' + (i + 1));
+    b.onclick = () => { paused = true; go(i); };
+    dots.appendChild(b);
+  });
+
+  function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+  function mark() {
+    current = Math.round(track.scrollLeft / track.clientWidth);
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === current));
+  }
+  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach(e => track.addEventListener(e, () => paused = true, { passive: true }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { paused = true; go(Math.min(current + 1, slides.length - 1)); }
+    if (e.key === 'ArrowLeft') { paused = true; go(Math.max(current - 1, 0)); }
+  });
+  mark();
+
+  // Retry an image once if it fails on a weak connection.
+  track.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+    if (img.dataset.retried) return;
+    img.dataset.retried = 1;
+    setTimeout(() => {
+      const src = img.parentElement.querySelector('source');
+      if (src) src.srcset = src.srcset.replace(/\.webp/g, '.webp?r=1');
+      img.srcset = img.srcset.replace(/\.webp/g, '.webp?r=1');
+      img.src = img.src + '?r=1';
+    }, 1500);
+  }));
+
+  // Languages: EN source; PT, DE, FR drafts (same words as the full site).
+  const T = {
+    en: { title: 'Nº 28', soon: 'Coming soon', mail: 'Send an email', tag: 'Visualisation' },
+    pt: { title: 'Nº 28', soon: 'Brevemente', mail: 'Enviar um email', tag: 'Visualização' },
+    de: { title: 'Nr. 28', soon: 'Demnächst', mail: 'E-Mail senden', tag: 'Visualisierung' },
+    fr: { title: 'N° 28', soon: 'Bientôt', mail: 'Envoyer un e-mail', tag: 'Visualisation' }
+  };
+  const langs = document.getElementById('langs');
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[l][el.dataset.t]);
+    document.title = T[l].title + ' · ' + T[l].soon;
+    document.getElementById('mail').href = 'mailto:dokus7@gmail.com?subject=' + encodeURIComponent(T[l].title);
+    [...langs.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    try { localStorage.lang = l; } catch (e) {}
+  }
+  Object.keys(T).forEach(l => {
+    const b = document.createElement('button');
+    b.textContent = l.toUpperCase(); b.dataset.l = l;
+    b.onclick = () => setLang(l);
+    langs.appendChild(b);
+  });
+  let saved; try { saved = localStorage.lang; } catch (e) {}
+  const nav = (navigator.language || 'en').slice(0, 2);
+  setLang(T[saved] ? saved : T[nav] ? nav : 'en');
+
+  // Plays by itself until the visitor swipes or taps.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (!paused) go((current + 1) % slides.length); }, 5000);
+  }
+</script>
+</body>
+</html>
